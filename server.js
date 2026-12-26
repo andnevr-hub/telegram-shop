@@ -115,6 +115,8 @@ async function deletePhotos(photoUrls) {
 app.use(cors());
 app.use(express.json({ limit: '100kb' }));
 app.use(express.urlencoded({ extended: true, limit: '100kb' }));
+// Фото ламп майже не змінюються: телефон зберігає їх надовго й не качає щоразу (нова версія = нова тека v2, v3…)
+app.use('/img', express.static('public/img', { maxAge: '365d', immutable: true }));
 app.use(express.static('public', { index: false }));
 
 // ── ЛІМІТ ЗАПИТІВ (без зайвих бібліотек) ──

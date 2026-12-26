@@ -382,6 +382,9 @@ body.dark-mode .stock-badge.in, .stock-badge.in { color: #34d058; }
   filter: drop-shadow(0 20px 26px rgba(0,0,0,.24));
 }
 body.light .detail-carousel-slide img { filter: drop-shadow(0 20px 26px rgba(0,0,0,.14)); }
+/* Фото в інтер'єрі — на всю ширину. Поля й тінь лишаються тільки для вирізів на прозорому фоні (PNG) */
+.detail-carousel-slide.full { background: var(--glass-soft); }
+.detail-carousel-slide.full img, body.light .detail-carousel-slide.full img { object-fit: cover; padding: 0; filter: none; }
 .carousel-arrow {
   position: absolute; top: 50%; transform: translateY(-50%);
   width: 34px; height: 34px; border-radius: 50%;
@@ -1068,7 +1071,7 @@ function renderCarousel(photos) {
   }
   el.innerHTML = `
     <div class="detail-carousel-track" id="carousel-track" style="width:${photos.length * 100}%">
-      ${photos.map(src => `<div class="detail-carousel-slide" style="width:${100/photos.length}%"><img src="${src}" alt=""></div>`).join('')}
+      ${photos.map((src, i) => `<div class="detail-carousel-slide${/\.png(\?|$)/i.test(src) ? '' : ' full'}" style="width:${100/photos.length}%"><img src="${src}" alt="" decoding="async"${i ? ' loading="lazy"' : ''}></div>`).join('')}
     </div>
     ${photos.length > 1 ? `
       <button class="carousel-arrow prev" onclick="carouselMove(-1)">‹</button>
